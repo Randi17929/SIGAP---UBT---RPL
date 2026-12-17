@@ -1,0 +1,14 @@
+# File environment & kredensial lokal (jangan di-commit ke Git)
+**/.env
+.env
+
+# Dependensi Composer
+**/vendor/
+
+# File unggahan lokal (tetap pertahankan .gitkeep)
+04_PRODUK_SOURCE/sigap-ubt/uploads/*
+!04_PRODUK_SOURCE/sigap-ubt/uploads/.gitkeep
+
+# File sistem OS
+.DS_Store
+Thumbs.db
