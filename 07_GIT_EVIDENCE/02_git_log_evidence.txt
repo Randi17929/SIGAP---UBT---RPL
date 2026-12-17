@@ -1,0 +1,74 @@
+﻿9bbe2fc (HEAD -> main, tag: v1.0.0) docs(git): perbarui log kontribusi Git, bersihkan lock file, dan siapkan rilis
+ .gitignore                                              |   3 ++-
+ 07_GIT_EVIDENCE/01_log_kontribusi_dan_git.md            |  16 ++++++++++++++++
+ .../~$Presentasi PAS RPL 2026 - SIGAP UBT.pptx          | Bin 165 -> 0 bytes
+ 3 files changed, 18 insertions(+), 1 deletion(-)
+84cc029 docs(report): lengkapi laporan PAS RPL BAB I-VII, slide presentasi, dan refleksi
+ 01_LAPORAN/01_laporan_pas_rpl.md                   | 167 +++++++++++++++++++++
+ 08_PRESENTASI/01_kerangka_slide_presentasi.md      |  42 ++++++
+ .../Presentasi PAS RPL 2026 - SIGAP UBT.pptx       | Bin 0 -> 932727 bytes
+ .../~$Presentasi PAS RPL 2026 - SIGAP UBT.pptx     | Bin 0 -> 165 bytes
+ 09_REFLEKSI/01_refleksi_individu.md                |  23 +++
+ 5 files changed, 232 insertions(+)
+211e2d2 docs(qa): tambah 10 test case, traceability matrix, risk register, dan CR-01
+ 05_TEST_EVIDENCE/01_test_cases.md             | 29 +++++++++++++++++++++++++++
+ 05_TEST_EVIDENCE/02_traceability_matrix.md    | 16 +++++++++++++++
+ 06_RISK_MAINTENANCE/01_risk_register.md       |  8 ++++++++
+ 06_RISK_MAINTENANCE/02_change_request_CR01.md | 12 +++++++++++
+ 4 files changed, 65 insertions(+)
+df2079e feat(ui): implementasi antarmuka pelapor, lacak tiket, katalog, dan dashboard staf
+ 04_PRODUK_SOURCE/sigap-ubt/admin.html              |  369 +++++
+ 04_PRODUK_SOURCE/sigap-ubt/assets/css/styles.css   | 1636 ++++++++++++++++++++
+ .../sigap-ubt/assets/img/kampus-ubt.webp           |  Bin 0 -> 53102 bytes
+ .../sigap-ubt/assets/img/logo-ubt.webp             |  Bin 0 -> 260202 bytes
+ 04_PRODUK_SOURCE/sigap-ubt/index.html              |  331 ++++
+ 04_PRODUK_SOURCE/sigap-ubt/inventaris.html         |  131 ++
+ 04_PRODUK_SOURCE/sigap-ubt/js/admin.js             |  670 ++++++++
+ 04_PRODUK_SOURCE/sigap-ubt/js/app.js               |  524 +++++++
+ 04_PRODUK_SOURCE/sigap-ubt/js/inventaris.js        |  250 +++
+ 04_PRODUK_SOURCE/sigap-ubt/js/lacak.js             |  261 ++++
+ 04_PRODUK_SOURCE/sigap-ubt/js/login.js             |   63 +
+ 04_PRODUK_SOURCE/sigap-ubt/js/sarpras.js           |  341 ++++
+ 04_PRODUK_SOURCE/sigap-ubt/js/utils.js             |  310 ++++
+ 04_PRODUK_SOURCE/sigap-ubt/lacak.html              |  125 ++
+ .../sigap-ubt/portal-staf-ubt-x9k4m2.html          |   71 +
+ 04_PRODUK_SOURCE/sigap-ubt/sarpras.html            |  191 +++
+ 04_PRODUK_SOURCE/sigap-ubt/uploads/.gitkeep        |    1 +
+ 17 files changed, 5274 insertions(+)
+d6a5c55 feat(api): implementasi REST API PHP autentikasi, pelaporan, penugasan, dan rekap
+ 04_PRODUK_SOURCE/sigap-ubt/api/alats.php      |  83 ++++
+ 04_PRODUK_SOURCE/sigap-ubt/api/auth.php       |  90 ++++
+ 04_PRODUK_SOURCE/sigap-ubt/api/config.php     |  15 +
+ 04_PRODUK_SOURCE/sigap-ubt/api/health.php     |  12 +
+ 04_PRODUK_SOURCE/sigap-ubt/api/index.php      |  21 +
+ 04_PRODUK_SOURCE/sigap-ubt/api/laporan.php    | 660 ++++++++++++++++++++++++++
+ 04_PRODUK_SOURCE/sigap-ubt/api/middleware.php | 267 +++++++++++
+ 04_PRODUK_SOURCE/sigap-ubt/api/petugas.php    |  33 ++
+ 8 files changed, 1181 insertions(+)
+69f0ba7 docs(design): tambah diagram UML/ERD/arsitektur dan skema database sigap_ubt
+ 03_UML_ARSITEKTUR/01_use_case_diagram.md           |  42 +++++++++
+ 03_UML_ARSITEKTUR/01_use_case_diagram.png          | Bin 0 -> 998232 bytes
+ 03_UML_ARSITEKTUR/02_activity_diagram.png          | Bin 0 -> 92496 bytes
+ 03_UML_ARSITEKTUR/02_sequence_diagram.png          | Bin 0 -> 450464 bytes
+ 03_UML_ARSITEKTUR/03_class_erd_diagram.md          |  73 +++++++++++++++
+ 03_UML_ARSITEKTUR/03_erd_diagram.png               | Bin 0 -> 471442 bytes
+ .../04_architecture_dan_keputusan_desain.md        |  61 +++++++++++++
+ 03_UML_ARSITEKTUR/04_architecture_diagram.png      | Bin 0 -> 273629 bytes
+ 04_PRODUK_SOURCE/sigap-ubt/config/database.php     |  40 +++++++++
+ 04_PRODUK_SOURCE/sigap-ubt/database/schema.sql     | 100 +++++++++++++++++++++
+ 10 files changed, 316 insertions(+)
+2e1ca90 docs(requirement): tambah project charter, tabel stakeholder, dan FR/NFR
+ 02_REQUIREMENT/01_project_charter.md  | 15 +++++++++++++++
+ 02_REQUIREMENT/02_stakeholder.md      |  7 +++++++
+ 02_REQUIREMENT/03_kebutuhan_fr_nfr.md | 23 +++++++++++++++++++++++
+ 3 files changed, 45 insertions(+)
+f112a56 chore: inisialisasi repositori PAS RPL SIGAP UBT dan konfigurasi dasar
+ .gitignore                                      |  14 +
+ 04_PRODUK_SOURCE/sigap-ubt/.env.example         |   8 +
+ 04_PRODUK_SOURCE/sigap-ubt/.gitignore           |   6 +
+ 04_PRODUK_SOURCE/sigap-ubt/README.md            |  60 +++
+ 04_PRODUK_SOURCE/sigap-ubt/composer.json        |  12 +
+ 04_PRODUK_SOURCE/sigap-ubt/composer.lock        | 492 ++++++++++++++++++++++++
+ 04_PRODUK_SOURCE/sigap-ubt/docs/AI_USAGE_LOG.md |  10 +
+ README.md                                       |  68 ++++
+ 8 files changed, 670 insertions(+)

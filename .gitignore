@@ -9,6 +9,7 @@
 04_PRODUK_SOURCE/sigap-ubt/uploads/*
 !04_PRODUK_SOURCE/sigap-ubt/uploads/.gitkeep
 
-# File sistem OS
+# File sistem OS & lock Office
 .DS_Store
 Thumbs.db
+~$*
