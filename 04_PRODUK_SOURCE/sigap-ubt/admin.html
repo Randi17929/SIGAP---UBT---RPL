@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard Administrator SIGAP UBT untuk verifikasi laporan, penetapan prioritas, penugasan Petugas Sarpras, dan rekapitulasi laporan.">
+<title>Dashboard Administrator - SIGAP UBT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="module" src="js/admin.js"></script>
+</head>
+<body>
+
+<a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
+
+<header class="site-header">
+    <div class="container header-container">
+        <div class="header-top">
+            <div class="header-brand">
+                <img src="assets/img/logo-ubt.webp" alt="Logo Universitas Borneo Tarakan" class="brand-logo" width="44" height="44">
+                <div class="brand-text">
+                    <h1>SIGAP UBT</h1>
+                    <p class="tagline">Panel Manajemen Administrator Sarpras</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-nav-panel" class="header-actions">
+            <nav aria-label="Navigasi Administrator" class="main-nav">
+                <ul>
+                    <li><a href="admin.html" class="active" aria-current="page" data-tooltip="Dashboard Admin"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span class="nav-label">Dashboard Admin</span></a></li>
+                </ul>
+            </nav>
+            <button id="btn-cari-pill" type="button" class="btn btn-compact header-search-btn" aria-label="Cari Laporan" data-tooltip="Cari Laporan">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Cari</span>
+            </button>
+            <button id="btn-segarkan-pill" type="button" class="btn btn-compact header-refresh-btn" aria-label="Muat Ulang Data" data-tooltip="Muat Ulang">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span class="nav-label">Muat Ulang</span>
+            </button>
+            <button id="theme-button" type="button" class="btn btn-theme" aria-pressed="false" aria-label="Mode Gelap" data-tooltip="Mode Gelap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button id="btn-logout-admin" type="button" class="btn btn-danger btn-compact header-staff-logout" aria-label="Keluar" data-tooltip="Keluar">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="nav-label">Keluar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="konten-utama" class="container">
+
+    <div class="staff-banner" aria-live="polite">
+        <div>
+            <p class="section-kicker">Administrator Aktif</p>
+            <h2 id="nama-admin-aktif">Memeriksa sesi...</h2>
+            <p id="email-admin-aktif" style="font-size: 0.9rem; color: var(--color-muted);">-</p>
+        </div>
+        <button type="button" id="btn-segarkan-admin" class="btn btn-secondary btn-compact">Muat Ulang Data</button>
+    </div>
+
+    <div class="tab-bar" role="tablist" aria-label="Menu Kerja Administrator">
+        <button type="button" role="tab" id="tab-btn-kelola" class="btn btn-secondary is-active" aria-selected="true" data-tab="panel-kelola">1. Verifikasi &amp; Penugasan Laporan</button>
+        <button type="button" role="tab" id="tab-btn-rekap" class="btn btn-secondary" aria-selected="false" data-tab="panel-rekap">2. Rekapitulasi Laporan</button>
+        <button type="button" role="tab" id="tab-btn-alat" class="btn btn-secondary" aria-selected="false" data-tab="panel-alat">3. Tambah Inventaris Fasilitas</button>
+    </div>
+
+    <!-- PANEL 1: VERIFIKASI & PENUGASAN LAPORAN (FR-03) -->
+    <section id="panel-kelola" class="section-block" role="tabpanel" aria-labelledby="tab-btn-kelola">
+        <div class="section-header">
+            <h2>Verifikasi, Prioritas, dan Penugasan Laporan</h2>
+            <p>Tetapkan prioritas penanganan dan teruskan laporan masuk ke Petugas Sarpras sesuai bidang keahlian, atau tolak laporan yang tidak valid.</p>
+        </div>
+
+        <dl class="summary-strip" aria-label="Ringkasan Seluruh Laporan">
+            <div class="summary-item">
+                <dt>Total Laporan</dt>
+                <dd id="adm-stat-total">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Diajukan (Baru)</dt>
+                <dd id="adm-stat-diajukan">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Ditugaskan</dt>
+                <dd id="adm-stat-ditugaskan">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Diproses</dt>
+                <dd id="adm-stat-diproses">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Selesai</dt>
+                <dd id="adm-stat-selesai">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Ditolak</dt>
+                <dd id="adm-stat-ditolak">0</dd>
+            </div>
+        </dl>
+
+        <div class="catalog-controls">
+            <div class="catalog-search">
+                <label for="adm-cari" class="sr-only">Cari tiket, nama pelapor, NPM/NIP, keluhan, atau lokasi</label>
+                <input type="search" id="adm-cari" placeholder="Cari kode tiket, nama, NPM/NIP, keluhan, atau lokasi...">
+            </div>
+            <div class="catalog-filters" role="group" aria-label="Filter status cepat">
+                <button type="button" class="btn btn-secondary is-active" data-adm-status="">Semua</button>
+                <button type="button" class="btn btn-secondary" data-adm-status="Diajukan">Diajukan</button>
+                <button type="button" class="btn btn-secondary" data-adm-status="Ditugaskan">Ditugaskan</button>
+                <button type="button" class="btn btn-secondary" data-adm-status="Diproses">Diproses</button>
+                <button type="button" class="btn btn-secondary" data-adm-status="Selesai">Selesai</button>
+                <button type="button" class="btn btn-secondary" data-adm-status="Ditolak">Ditolak</button>
+            </div>
+        </div>
+
+        <p id="adm-pesan-tabel" class="api-status" role="status" aria-live="polite">Memuat data laporan...</p>
+
+        <div class="table-container">
+            <table class="sigap-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Kode Tiket</th>
+                        <th scope="col">Pelapor</th>
+                        <th scope="col">Keluhan &amp; Lokasi</th>
+                        <th scope="col">Prioritas</th>
+                        <th scope="col">Petugas Sarpras</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="col-aksi">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="adm-tabel-laporan"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PANEL 2: REKAPITULASI LAPORAN (FR-06) -->
+    <section id="panel-rekap" class="section-block" role="tabpanel" aria-labelledby="tab-btn-rekap" hidden>
+        <div class="section-header">
+            <h2>Rekapitulasi Laporan Kerusakan Fasilitas</h2>
+            <p>Saring dan tampilkan rekap laporan berdasarkan periode tanggal ditemukan, kategori fasilitas, dan status penanganan.</p>
+        </div>
+
+        <form id="form-filter-rekap" class="card-panel no-print" style="margin-bottom: 1.5rem;">
+            <div class="filter-grid">
+                <div class="form-group">
+                    <label for="rekap-tgl-mulai">Dari Tanggal</label>
+                    <input type="date" id="rekap-tgl-mulai" name="tanggal_mulai">
+                </div>
+
+                <div class="form-group">
+                    <label for="rekap-tgl-akhir">Sampai Tanggal</label>
+                    <input type="date" id="rekap-tgl-akhir" name="tanggal_akhir">
+                </div>
+
+                <div class="form-group">
+                    <label for="rekap-kategori">Kategori Fasilitas</label>
+                    <select id="rekap-kategori" name="kategori">
+                        <option value="">Semua Kategori</option>
+                        <option value="kelistrikan">Kelistrikan &amp; Penerangan</option>
+                        <option value="elektronik">Peralatan Elektronik</option>
+                        <option value="furnitur">Furnitur</option>
+                        <option value="sanitasi">Sanitasi &amp; Plumbing</option>
+                        <option value="jaringan">Jaringan &amp; Komputer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rekap-status">Status Laporan</label>
+                    <select id="rekap-status" name="status">
+                        <option value="">Semua Status</option>
+                        <option value="Diajukan">Diajukan</option>
+                        <option value="Ditugaskan">Ditugaskan</option>
+                        <option value="Diproses">Diproses</option>
+                        <option value="Selesai">Selesai</option>
+                        <option value="Ditolak">Ditolak</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Terapkan Filter Rekap</button>
+                <button type="reset" id="btn-reset-rekap" class="btn btn-secondary">Reset Filter</button>
+                <button type="button" id="btn-cetak-rekap" class="btn btn-secondary">Cetak / Simpan PDF</button>
+            </div>
+        </form>
+
+        <dl class="summary-strip" aria-label="Ringkasan Hasil Rekap">
+            <div class="summary-item">
+                <dt>Total Hasil Rekap</dt>
+                <dd id="rekap-stat-total">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Selesai Diperbaiki</dt>
+                <dd id="rekap-stat-selesai">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Dalam Penanganan</dt>
+                <dd id="rekap-stat-proses">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Diajukan / Ditolak</dt>
+                <dd id="rekap-stat-lain">0</dd>
+            </div>
+        </dl>
+
+        <p id="rekap-pesan" class="api-status" role="status" aria-live="polite"></p>
+
+        <div class="table-container">
+            <table class="sigap-table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="col-no">No</th>
+                        <th scope="col">Kode Tiket</th>
+                        <th scope="col">Tanggal</th>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">Keluhan &amp; Lokasi</th>
+                        <th scope="col">Prioritas</th>
+                        <th scope="col">Petugas</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="rekap-tabel-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PANEL 3: TAMBAH INVENTARIS FASILITAS -->
+    <section id="panel-alat" class="section-block" role="tabpanel" aria-labelledby="tab-btn-alat" hidden>
+        <div class="section-header">
+            <h2>Tambah Data Inventaris Fasilitas Kampus</h2>
+            <p>Tambahkan unit sarana dan prasarana baru ke dalam katalog fasilitas SIGAP UBT.</p>
+        </div>
+
+        <form id="form-tambah-alat" class="card-panel" novalidate>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="alat-nama">Nama Fasilitas / Alat</label>
+                    <input type="text" id="alat-nama" name="nama" placeholder="Contoh: Proyektor Epson EB-X500" required maxlength="120">
+                </div>
+
+                <div class="form-group">
+                    <label for="alat-kategori">Kategori</label>
+                    <select id="alat-kategori" name="kategori" required>
+                        <option value="elektronik">Peralatan Elektronik</option>
+                        <option value="kelistrikan">Kelistrikan &amp; Penerangan</option>
+                        <option value="jaringan">Jaringan &amp; Komputer</option>
+                        <option value="furnitur">Furnitur</option>
+                        <option value="sanitasi">Sanitasi &amp; Plumbing</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="alat-jumlah">Jumlah Unit</label>
+                    <input type="number" id="alat-jumlah" name="jumlah" min="0" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="alat-kondisi">Kondisi Awal</label>
+                    <select id="alat-kondisi" name="kondisi" required>
+                        <option value="Baik">Baik</option>
+                        <option value="Perlu Cek">Perlu Cek</option>
+                        <option value="Rusak">Rusak</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-span-full">
+                    <label for="alat-lokasi">Lokasi Gedung / Laboratorium</label>
+                    <input type="text" id="alat-lokasi" name="lokasi" placeholder="Contoh: Gedung SBSN, Ruang 302" required>
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary">Simpan ke Inventaris</button>
+            </div>
+
+            <p id="status-tambah-alat" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
+</main>
+
+<!-- DIALOG KELOLA & PENUGASAN LAPORAN -->
+<dialog id="dialog-kelola-admin" class="detail-dialog detail-dialog-wide" aria-labelledby="judul-dialog-admin">
+    <div class="dialog-content">
+        <div class="dialog-header">
+            <h3 id="judul-dialog-admin">Kelola Laporan Kerusakan</h3>
+            <button type="button" id="tutup-dialog-admin" class="btn btn-secondary btn-compact">Tutup</button>
+        </div>
+
+        <dl id="adm-detail-list" class="dialog-list"></dl>
+        <div id="adm-detail-foto" class="evidence-grid" hidden></div>
+
+        <div style="margin-top: 1rem;">
+            <h4 style="font-size: 0.95rem;">Riwayat Status</h4>
+            <ol id="adm-detail-timeline" class="timeline-list"></ol>
+        </div>
+
+        <!-- Form Penugasan Petugas Sarpras -->
+        <form id="form-assign-admin" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border);" novalidate>
+            <h4 style="margin-bottom: 0.75rem;">Tetapkan Prioritas &amp; Teruskan ke Petugas Sarpras</h4>
+            <input type="hidden" id="assign-laporan-id">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="assign-prioritas">Prioritas Penanganan</label>
+                    <select id="assign-prioritas" required>
+                        <option value="rendah">Rendah</option>
+                        <option value="sedang">Sedang</option>
+                        <option value="tinggi">Tinggi (Darurat / Kritis)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="assign-petugas">Pilih Petugas Sarpras Tujuan</label>
+                    <select id="assign-petugas" required>
+                        <option value="">Memuat daftar petugas...</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-span-full">
+                    <label for="assign-catatan">Catatan Instruksi Admin (Opsional)</label>
+                    <input type="text" id="assign-catatan" placeholder="Contoh: Segera cek kondisi panel sebelum jam praktikum siang.">
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top: 0.75rem;">
+                <button type="submit" id="btn-submit-assign" class="btn btn-primary">Simpan &amp; Tugaskan Petugas</button>
+            </div>
+        </form>
+
+        <!-- Form Penolakan Laporan -->
+        <form id="form-reject-admin" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border);" novalidate>
+            <h4 style="margin-bottom: 0.5rem;">Tolak Laporan (Jika Duplikat / Tidak Valid)</h4>
+            <div class="form-group">
+                <label for="reject-alasan">Alasan Penolakan (Wajib)</label>
+                <input type="text" id="reject-alasan" placeholder="Contoh: Laporan duplikat dengan tiket sebelumnya atau lokasi di luar kampus." required minlength="5">
+            </div>
+            <div class="form-actions" style="margin-top: 0.75rem;">
+                <button type="submit" id="btn-submit-reject" class="btn btn-danger btn-compact">Tolak Laporan Ini</button>
+            </div>
+        </form>
+
+        <p id="status-aksi-admin" class="form-status" role="status" aria-live="polite"></p>
+    </div>
+</dialog>
+
+<dialog id="dialog-konfirmasi-logout" class="detail-dialog" aria-labelledby="judul-dialog-logout">
+    <div class="dialog-content">
+        <div class="dialog-header">
+            <h3 id="judul-dialog-logout">Konfirmasi Logout</h3>
+        </div>
+        <p style="margin-bottom: 1.25rem;">Apakah Anda yakin ingin keluar (logout) dari sesi Administrator?</p>
+        <div class="form-actions" style="justify-content: flex-end;">
+            <button type="button" id="btn-batal-logout" class="btn btn-secondary">Tidak</button>
+            <button type="button" id="btn-setuju-logout" class="btn btn-danger">Iya, Logout</button>
+        </div>
+    </div>
+</dialog>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 SIGAP UBT. Proyek PAS Rekayasa Perangkat Lunak (RPL), Program Studi Teknik Komputer, Fakultas Teknik, Universitas Borneo Tarakan.</p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard Petugas Sarana-Prasarana SIGAP UBT untuk memperbarui status penanganan dan mengunggah bukti selesai perbaikan.">
+<title>Dashboard Petugas Sarpras - SIGAP UBT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="module" src="js/sarpras.js"></script>
+</head>
+<body>
+
+<a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
+
+<header class="site-header">
+    <div class="container header-container">
+        <div class="header-top">
+            <div class="header-brand">
+                <img src="assets/img/logo-ubt.webp" alt="Logo Universitas Borneo Tarakan" class="brand-logo" width="44" height="44">
+                <div class="brand-text">
+                    <h1>SIGAP UBT</h1>
+                    <p class="tagline">Panel Kerja Petugas Sarana-Prasarana</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-nav-panel" class="header-actions">
+            <nav aria-label="Navigasi Petugas" class="main-nav">
+                <ul>
+                    <li><a href="sarpras.html" class="active" aria-current="page" data-tooltip="Tugas Saya"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="nav-label">Tugas Saya</span></a></li>
+                </ul>
+            </nav>
+            <button id="btn-cari-pill" type="button" class="btn btn-compact header-search-btn" aria-label="Cari Tugas" data-tooltip="Cari Tugas">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Cari</span>
+            </button>
+            <button id="btn-segarkan-pill" type="button" class="btn btn-compact header-refresh-btn" aria-label="Muat Ulang Tugas" data-tooltip="Muat Ulang">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span class="nav-label">Muat Ulang</span>
+            </button>
+            <button id="theme-button" type="button" class="btn btn-theme" aria-pressed="false" aria-label="Mode Gelap" data-tooltip="Mode Gelap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button id="btn-logout" type="button" class="btn btn-danger btn-compact header-staff-logout" aria-label="Keluar" data-tooltip="Keluar">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="nav-label">Keluar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="konten-utama" class="container">
+
+    <div class="staff-banner" aria-live="polite">
+        <div>
+            <p class="section-kicker">Petugas Sarana-Prasarana Aktif</p>
+            <h2 id="nama-petugas-aktif">Memeriksa sesi...</h2>
+            <p id="bidang-petugas-aktif" style="font-size: 0.9rem; color: var(--color-muted);">-</p>
+        </div>
+        <button type="button" id="btn-segarkan-tugas" class="btn btn-secondary btn-compact">Muat Ulang Tugas</button>
+    </div>
+
+    <section class="section-block" aria-labelledby="judul-daftar-tugas">
+        <div class="section-header">
+            <h2 id="judul-daftar-tugas">Daftar Penugasan Perbaikan Fasilitas</h2>
+            <p>Perbarui status pengerjaan dan unggah foto bukti selesai setelah perbaikan di lapangan tuntas.</p>
+        </div>
+
+        <dl class="summary-strip" aria-label="Ringkasan Tugas Petugas">
+            <div class="summary-item">
+                <dt>Total Tugas Saya</dt>
+                <dd id="stat-tugas-total">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Baru Ditugaskan</dt>
+                <dd id="stat-tugas-ditugaskan">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Sedang Diproses</dt>
+                <dd id="stat-tugas-diproses">0</dd>
+            </div>
+            <div class="summary-item">
+                <dt>Selesai Dikerjakan</dt>
+                <dd id="stat-tugas-selesai">0</dd>
+            </div>
+        </dl>
+
+        <div class="catalog-controls">
+            <div class="catalog-search">
+                <label for="cari-tugas" class="sr-only">Cari kode tiket, keluhan, atau lokasi</label>
+                <input type="search" id="cari-tugas" placeholder="Cari kode tiket, keluhan, atau lokasi gedung...">
+            </div>
+            <div class="catalog-filters" role="group" aria-label="Filter status tugas">
+                <button type="button" class="btn btn-secondary is-active" data-status="">Semua</button>
+                <button type="button" class="btn btn-secondary" data-status="Ditugaskan">Ditugaskan</button>
+                <button type="button" class="btn btn-secondary" data-status="Diproses">Diproses</button>
+                <button type="button" class="btn btn-secondary" data-status="Selesai">Selesai</button>
+            </div>
+        </div>
+
+        <p id="pesan-tugas" class="api-status" role="status" aria-live="polite">Memuat daftar penugasan...</p>
+
+        <div class="table-container">
+            <table class="sigap-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Kode Tiket</th>
+                        <th scope="col">Tanggal</th>
+                        <th scope="col">Keluhan &amp; Lokasi</th>
+                        <th scope="col">Prioritas</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="col-aksi">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabel-tugas-sarpras"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<dialog id="dialog-update-sarpras" class="detail-dialog detail-dialog-wide" aria-labelledby="judul-dialog-sarpras">
+    <div class="dialog-content">
+        <div class="dialog-header">
+            <h3 id="judul-dialog-sarpras">Tindak Lanjut Perbaikan Fasilitas</h3>
+            <button type="button" id="tutup-dialog-sarpras" class="btn btn-secondary btn-compact">Tutup</button>
+        </div>
+
+        <dl id="rincian-tugas-sarpras" class="dialog-list"></dl>
+        <div id="foto-tugas-sarpras" class="evidence-grid" hidden></div>
+
+        <form id="form-update-sarpras" enctype="multipart/form-data" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border);" novalidate>
+            <input type="hidden" id="sarpras-laporan-id" name="laporan_id">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="sarpras-status-baru">Perbarui Status Penanganan</label>
+                    <select id="sarpras-status-baru" name="status_baru" required>
+                        <option value="Diproses">Diproses (Sedang Dikerjakan)</option>
+                        <option value="Selesai">Selesai (Perbaikan Tuntas)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sarpras-foto-selesai" id="label-foto-selesai">Foto Bukti Selesai (Wajib jika Selesai)</label>
+                    <div class="file-upload-row">
+                        <input type="file" id="sarpras-foto-selesai" name="foto_bukti_selesai" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                        <input type="file" id="sarpras-kamera-selesai" accept="image/*" capture="environment" hidden>
+                        <button type="button" id="btn-kamera-sarpras" class="btn btn-secondary btn-camera" aria-label="Ambil foto dengan kamera" title="Ambil foto dengan kamera">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        </button>
+                    </div>
+                    <span class="form-help">Format JPG, PNG, atau WEBP (maksimal 2 MB). Ketuk ikon kamera untuk memotret langsung.</span>
+                </div>
+
+                <div class="form-group form-span-full">
+                    <label for="sarpras-catatan">Catatan Penanganan / Tindakan Teknis</label>
+                    <textarea id="sarpras-catatan" name="catatan_penanganan" rows="3" placeholder="Tuliskan tindakan pemeriksaan atau perbaikan yang dilakukan..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top: 1rem;">
+                <button type="submit" id="btn-simpan-sarpras" class="btn btn-primary">Simpan Pembaruan Status</button>
+            </div>
+
+            <p id="status-form-sarpras" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</dialog>
+
+<dialog id="dialog-konfirmasi-logout" class="detail-dialog" aria-labelledby="judul-dialog-logout">
+    <div class="dialog-content">
+        <div class="dialog-header">
+            <h3 id="judul-dialog-logout">Konfirmasi Logout</h3>
+        </div>
+        <p style="margin-bottom: 1.25rem;">Apakah Anda yakin ingin keluar (logout) dari sesi Petugas Sarpras?</p>
+        <div class="form-actions" style="justify-content: flex-end;">
+            <button type="button" id="btn-batal-logout" class="btn btn-secondary">Tidak</button>
+            <button type="button" id="btn-setuju-logout" class="btn btn-danger">Iya, Logout</button>
+        </div>
+    </div>
+</dialog>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 SIGAP UBT. Proyek PAS Rekayasa Perangkat Lunak (RPL), Program Studi Teknik Komputer, Fakultas Teknik, Universitas Borneo Tarakan.</p>
+    </div>
+</footer>
+
+</body>
+</html>

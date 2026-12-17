@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lacak status penanganan laporan kerusakan fasilitas kampus Universitas Borneo Tarakan menggunakan Kode Tiket atau NPM/NIP tanpa perlu login.">
+<title>Lacak Status Laporan - SIGAP UBT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="module" src="js/lacak.js"></script>
+</head>
+<body>
+
+<a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
+
+<header class="site-header">
+    <div class="container header-container">
+        <div class="header-top">
+            <div class="header-brand">
+                <img src="assets/img/logo-ubt.webp" alt="Logo Universitas Borneo Tarakan" class="brand-logo" width="44" height="44">
+                <div class="brand-text">
+                    <h1>SIGAP UBT</h1>
+                    <p class="tagline">Sistem Informasi Gangguan &amp; Perbaikan Fasilitas Kampus</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-nav-panel" class="header-actions">
+            <nav aria-label="Navigasi Utama" class="main-nav">
+                <ul>
+                    <li><a href="index.html" data-tooltip="Beranda"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-label">Beranda</span></a></li>
+                    <li><a href="lacak.html" class="active" aria-current="page" data-tooltip="Lacak Laporan"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Lacak Laporan</span></a></li>
+                    <li><a href="inventaris.html" data-tooltip="Katalog Fasilitas"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">Katalog Fasilitas</span></a></li>
+                    <li><a href="index.html#form-lapor" data-tooltip="Buat Laporan"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span class="nav-label">Buat Laporan</span></a></li>
+                </ul>
+            </nav>
+            <button id="theme-button" type="button" class="btn btn-theme" aria-pressed="false" aria-label="Mode Gelap" data-tooltip="Mode Gelap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="konten-utama" class="container">
+
+    <section class="section-block" aria-labelledby="judul-lacak">
+        <div class="section-header">
+            <h2 id="judul-lacak">Lacak Status Penanganan Laporan</h2>
+            <p>Masukkan <strong>Kode Tiket</strong> (mis. <code>SGP-20261210-001</code>) atau <strong>NPM / NIP</strong> Anda untuk memantau perkembangan perbaikan fasilitas tanpa perlu login.</p>
+        </div>
+
+        <form id="form-lacak" class="card-panel" novalidate>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="jenis-pencarian">Cari Berdasarkan</label>
+                    <select id="jenis-pencarian" name="jenis_pencarian">
+                        <option value="kode_tiket">Kode Tiket Laporan</option>
+                        <option value="identitas_nomor">NPM / NIP Pelapor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="kata-kunci-lacak" id="label-kunci-lacak">Kode Tiket Laporan</label>
+                    <input type="text" id="kata-kunci-lacak" name="kata_kunci" placeholder="Contoh: SGP-20261210-001" required autocomplete="off">
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary">Cari &amp; Lacak Laporan</button>
+                <a href="index.html#form-lapor" class="btn btn-secondary">Buat Laporan Baru</a>
+            </div>
+
+            <p id="status-lacak" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div id="wadah-daftar-tiket" style="margin-top: 1.5rem;" hidden>
+            <h3 style="margin-bottom: 0.75rem;">Daftar Laporan Ditemukan</h3>
+            <div class="table-container">
+                <table class="sigap-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Kode Tiket</th>
+                            <th scope="col">Tanggal</th>
+                            <th scope="col">Keluhan &amp; Lokasi</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="col-aksi">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-daftar-tiket"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <article id="wadah-detail-tiket" class="card-panel" style="margin-top: 1.5rem;" hidden aria-live="polite">
+            <div class="dialog-header">
+                <div>
+                    <p class="section-kicker">Rincian Tiket Laporan</p>
+                    <h3 id="detail-judul-tiket">-</h3>
+                </div>
+                <span id="detail-badge-status" class="badge">-</span>
+            </div>
+
+            <dl id="detail-grid-info" class="dialog-list"></dl>
+
+            <div id="wadah-foto-bukti" class="evidence-grid" hidden></div>
+
+            <div style="margin-top: 1.5rem;">
+                <h3>Riwayat Perubahan Status</h3>
+                <ol id="detail-timeline" class="timeline-list"></ol>
+            </div>
+        </article>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 SIGAP UBT. Proyek PAS Rekayasa Perangkat Lunak (RPL), Program Studi Teknik Komputer, Fakultas Teknik, Universitas Borneo Tarakan.</p>
+    </div>
+</footer>
+
+</body>
+</html>
