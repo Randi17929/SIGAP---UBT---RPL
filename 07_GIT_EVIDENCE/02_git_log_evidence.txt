@@ -1,8 +1,17 @@
-﻿9bbe2fc (HEAD -> main, tag: v1.0.0) docs(git): perbarui log kontribusi Git, bersihkan lock file, dan siapkan rilis
- .gitignore                                              |   3 ++-
- 07_GIT_EVIDENCE/01_log_kontribusi_dan_git.md            |  16 ++++++++++++++++
- .../~$Presentasi PAS RPL 2026 - SIGAP UBT.pptx          | Bin 165 -> 0 bytes
- 3 files changed, 18 insertions(+), 1 deletion(-)
+﻿c52b4a1 (HEAD -> main) docs: perbarui laporan PDF final, slide presentasi, dan bersihkan draf markdown
+ 01_LAPORAN/01_laporan_pas_rpl.md                   | 167 ---------------------
+ ...n_PAS_RPL_2440304003_Muhammad_Randi_Febrian.pdf | Bin 0 -> 1554170 bytes
+ 03_UML_ARSITEKTUR/01_use_case_diagram.md           |  42 ------
+ 03_UML_ARSITEKTUR/03_class_erd_diagram.md          |  73 ---------
+ .../04_architecture_dan_keputusan_desain.md        |  61 --------
+ .../Presentasi PAS RPL 2026 - SIGAP UBT.pptx       | Bin 932727 -> 932847 bytes
+ 6 files changed, 343 deletions(-)
+bbe31ce (tag: v1.0.0) docs(git): perbarui log kontribusi Git, bersihkan lock file, dan siapkan rilis
+ .gitignore                                         |   3 +-
+ 07_GIT_EVIDENCE/01_log_kontribusi_dan_git.md       |  16 +++++
+ 07_GIT_EVIDENCE/02_git_log_evidence.txt            |  74 +++++++++++++++++++++
+ .../~$Presentasi PAS RPL 2026 - SIGAP UBT.pptx     | Bin 165 -> 0 bytes
+ 4 files changed, 92 insertions(+), 1 deletion(-)
 84cc029 docs(report): lengkapi laporan PAS RPL BAB I-VII, slide presentasi, dan refleksi
  01_LAPORAN/01_laporan_pas_rpl.md                   | 167 +++++++++++++++++++++
  08_PRESENTASI/01_kerangka_slide_presentasi.md      |  42 ++++++
